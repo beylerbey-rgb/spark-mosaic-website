@@ -1,0 +1,46 @@
+/* General pages: homepage, gallery, about and contact */
+.home-hero,.gallery-intro,.about-intro,.contact-intro{position:relative;isolation:isolate;color:var(--white)}
+.home-hero::before,.gallery-intro::before,.about-intro::before,.contact-intro::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:var(--ink);z-index:-1}
+.hero-copy h1::after,.gallery-intro h1::after,.about-intro h1::after,.contact-intro h1::after{content:"";display:block;width:72px;height:7px;background:var(--gold);margin-top:24px}
+.home-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:clamp(64px,9vw,140px) 0;gap:40px;min-height:540px}
+.hero-copy h1{font-size:clamp(3rem,5.6vw,5.7rem);line-height:1.02;max-width:850px;margin-bottom:26px}
+.hero-copy p{font-size:1.2rem;line-height:1.65;max-width:620px;margin-bottom:25px}
+.hero-mosaic{width:100%;max-width:500px;height:380px;position:relative;overflow:hidden;isolation:isolate;justify-self:center;flex-shrink:0;transform:scale(1.05)}
+.hero-piece{position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:var(--op);animation:hero-enter var(--enter-duration,950ms) cubic-bezier(.16,.8,.3,1) both;animation-delay:var(--delay,0ms)}
+.hero-float{display:block;animation:hero-float 18s ease-in-out infinite;animation-delay:var(--float-delay,0ms)}
+.hero-triangle{display:block;width:0;height:0;border-left:var(--size) solid transparent;border-right:var(--size) solid transparent;border-bottom:calc(var(--size) * 1.58) solid var(--piece-color)}
+@keyframes hero-enter{from{opacity:0;transform:translate(calc(var(--x) + var(--from-x)),calc(var(--y) + var(--from-y))) rotate(calc(var(--r) + 32deg)) scale(.6)}to{opacity:var(--op);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+@keyframes hero-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(4deg)}}
+.resources{padding-top:76px}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:34px}.section-heading h2{margin:0}.section-heading .text-link{white-space:nowrap}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.product-visual{height:clamp(230px,26vw,360px);position:relative;background:var(--white);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-visual img,.product-visual video{display:block;width:96%;height:96%;object-fit:contain;object-position:center}
+.bingo-visual img{transform:scale(1);transition:transform 340ms ease-in-out}.product-card:is(:hover,:focus-within) .bingo-visual img{transform:scale(.965)}
+.shapes-visual{padding:8px 8px 0}.corner,.puzzle-corner{display:none}
+.product-copy{padding:30px 34px 38px;min-height:200px;background:var(--mist);border-top:5px solid var(--teal)}
+.product-card:nth-child(2) .product-copy{background:var(--pale-blue);border-top-color:var(--blue)}
+.product-copy p{font-size:1.04rem;line-height:1.65;margin:0}.product-copy h3{margin:0 0 15px}
+.free-math-section{margin-top:76px}.home-puzzles-grid{display:grid;grid-template-columns:minmax(0,3.15fr) minmax(320px,1.3fr);gap:20px;align-items:stretch}
+.home-puzzle-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-width:0;align-items:start}.home-puzzle-tile{max-width:200px}
+.home-puzzle-callout{position:relative;overflow:hidden;background:var(--ink);color:var(--white);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.home-puzzle-callout::before{content:"";position:absolute;top:0;right:0;width:42px;height:42px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
+.home-puzzle-callout h3{color:var(--gold);font-size:2rem;margin:0 0 12px}.home-puzzle-callout p{font-size:1rem;line-height:1.5;margin:0 0 22px}.home-puzzle-callout .btn{font-size:.9rem;padding:11px 13px}
+.gallery-intro{padding:70px 0 64px}.gallery-intro h1{font-size:clamp(3rem,6vw,6rem);margin-bottom:22px}.gallery-intro p{font-size:1.2rem;max-width:780px;line-height:1.65;margin:0}
+.gallery-results{padding-top:38px}.filter-panel{background:var(--mist);border-radius:var(--radius);padding:25px;display:grid;gap:18px}
+.filter-line{display:grid;grid-template-columns:125px minmax(0,1fr);gap:10px;align-items:start}.filter-line h2{font-size:1rem;letter-spacing:0;line-height:1.13;margin:10px 0 0}.filter-options{display:flex;gap:9px;flex-wrap:wrap}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:25px 4px 17px}.puzzle-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;justify-items:center}.puzzle-tile{max-width:250px}
+.about-intro{padding:90px 0}.about-intro h1{font-size:clamp(3rem,6vw,6rem);max-width:1000px;margin-bottom:25px}.about-intro p{font-size:1.2rem;max-width:800px;line-height:1.7;margin:0 0 19px}.about-intro p:last-child{margin:0}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:55px;gap:24px}.about-topic{padding:36px;background:var(--mist);border-radius:var(--radius)}.about-topic:nth-child(2),.about-topic:nth-child(3){background:var(--pale-blue)}.about-topic h2{font-size:clamp(1.7rem,3vw,2.7rem);margin-bottom:22px}.about-topic p{font-size:1.05rem;line-height:1.75;margin:0 0 15px}.about-topic p:last-child{margin:0}.about-contact{margin-top:30px;padding-top:25px}
+.contact-intro{padding:70px 0;margin-bottom:38px}.contact-intro h1{font-size:clamp(2.4rem,4.2vw,4.3rem);margin-bottom:20px}.contact-intro p{font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.75;max-width:690px;margin:0 0 15px}.contact-intro a{color:var(--white)}
+.contact-layout{display:grid;grid-template-columns:minmax(0,760px) minmax(190px,1fr);gap:clamp(35px,6vw,90px);align-items:start;border-top:1px solid var(--line);padding-top:30px}.contact-form{display:grid;gap:21px}.contact-field{display:flex;flex-direction:column;gap:9px;min-width:0}.contact-field label{font-size:.94rem;font-weight:700}.contact-field textarea{min-height:180px;resize:vertical}.contact-form .btn{width:max-content}.contact-note{font-size:.83rem;color:var(--sub)}.contact-aside{border-top:1px solid var(--line);padding-top:22px}.contact-aside h2{font-size:1.65rem}
+@media(max-width:1050px){.home-hero{min-height:0}.hero-mosaic{transform:scale(.85)}.home-puzzles-grid{grid-template-columns:1fr}.home-puzzle-callout{min-height:135px}.puzzle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr;gap:40px}}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:48px 0;gap:15px}.hero-mosaic{height:278px;max-width:360px;transform:scale(.8);transform-origin:center top;margin-bottom:-18px}.hero-copy p,.gallery-intro p,.about-intro p{font-size:1.05rem}.resources{padding-top:45px}.product-grid{grid-template-columns:1fr}.product-copy{min-height:0;padding:24px}.free-math-section{margin-top:45px}.home-puzzle-thumbs{gap:6px}.home-puzzles-grid{gap:10px}.gallery-intro,.about-intro,.contact-intro{padding:48px 0}.gallery-intro h1::after,.about-intro h1::after,.contact-intro h1::after,.hero-copy h1::after{margin-top:18px}.filter-line{grid-template-columns:1fr;gap:8px}.filter-line h2{margin:0}.filter-panel{padding:17px}.puzzle-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.about-grid{grid-template-columns:1fr;padding-top:30px}.about-topic{padding:25px}}
+@media(max-width:520px){.home-puzzle-thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:420px){.puzzle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{gap:8px}.section-heading .text-link{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.shapes-visual video{display:none}.shapes-visual::after{content:"";position:absolute;inset:0;background:url("../assets/3d-explorer-fold-unfold-poster.jpg") center/contain no-repeat}.product-card:is(:hover,:focus-within) .bingo-visual img,.home-puzzle-tile:hover,.puzzle-tile:hover{transform:none}}
+
+/* Small-screen layout refinements */
+.contact-studio{margin-top:32px!important}.contact-intro a{overflow-wrap:anywhere}
+@media(max-width:520px){.hero-copy h1{font-size:clamp(2.15rem,9vw,3rem)}.hero-mosaic{height:240px;margin-bottom:-20px}.puzzle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-puzzle-tile{max-width:none}.section-heading{margin-bottom:22px}.home-puzzle-callout{padding:22px}.home-hero .actions .btn{min-width:0}}
+@media (max-width: 420px){.section-heading .text-link{white-space: nowrap;flex-shrink: 0;}}
