@@ -1,0 +1,25 @@
+/* SparkMosaic design tokens and foundations */
+:root {
+  --ink:#14294B; --sub:#41536B; --line:#C9D8E5;
+  --gold:#FEBA29; --gold-hover:#FFD477; --teal:#00B6B7; --teal-hover:#50DCE0;
+  --blue:#19A2F9; --pink:#F3278A; --purple:#8541B8;
+  --paper:#F0F5F9; --mist:#DDF4F4; --pale-blue:#E3EDFC; --white:#fff;
+  --radius:4px; --radius-large:8px; --motion:200ms ease-in-out;
+  --font:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--font);min-height:100vh}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(3rem,6.1vw,6.2rem)}
+h2{font-size:clamp(2rem,3.8vw,3.5rem)}
+h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+a{color:inherit} button,input,textarea,select{font:inherit} button{cursor:pointer} img{max-width:100%}
+.container{max-width:1320px;width:calc(100% - 112px);margin:0 auto}
+:where(a,button,input,textarea,select):focus-visible{outline:3px solid #145ff2;outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+@media(max-width:1050px){.container{width:calc(100% - 64px)}}
+@media(max-width:760px){.container{width:calc(100% - 36px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
